@@ -1,0 +1,27 @@
+const { ethers } = require("ethers");
+
+// Connect to blockchain provider (example: Ethereum mainnet via public RPC)
+const provider = new ethers.JsonRpcProvider("https://rpc.ankr.com/eth");
+
+/**
+ * Check if an address is a smart contract
+ * @param {string} address - EVM wallet address
+ * @returns {Promise<boolean>}
+ */
+async function isContract(address) {
+    try {
+        const code = await provider.getCode(address);
+        return code !== "0x";
+    } catch (error) {
+        console.error("Detection error:", error);
+        return false;
+    }
+}
+
+// Example usage
+(async () => {
+    const address = "0x0000000000000000000000000000000000000000"; // replace
+
+    const result = await isContract(address);
+    console.log(`Is contract: ${result}`);
+})();
